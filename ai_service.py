@@ -131,8 +131,8 @@ def _call_openrouter(context: str, test_type: str, model_name: str = "") -> str:
     headers = {
         "Authorization": f"Bearer {_get_required_env('OPENROUTER_API_KEY')}",
         "Content-Type": "application/json",
-        "HTTP-Referer": "https://testgen-ai.local",
-        "X-Title": "TestGen AI",
+        "HTTP-Referer": "https://polyqa.local",
+        "X-Title": "PolyQA",
     }
     payload = {
         "model": target_model,

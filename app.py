@@ -12,7 +12,7 @@ from ai_service import generate_tests
 BASE_DIR = Path(__file__).resolve().parent
 TEMPLATE_DIR = BASE_DIR / "api" / "templates"
 
-app = FastAPI(title="TestGen AI")
+app = FastAPI(title="PolyQA")
 
 
 class GenerateRequest(BaseModel):
