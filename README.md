@@ -6,7 +6,7 @@ PolyQA is a FastAPI-powered developer dashboard that turns API requirements, use
 
 ## Team Panthers 🐾
 
-| # | Member |
+| # | Members |
 |---|--------|
 | 1 | **Jyotasana** |
 | 2 | **Anand Minejes** |

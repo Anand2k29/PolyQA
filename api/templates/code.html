@@ -13,9 +13,10 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
+    <!-- Highlight.js for syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -184,6 +185,10 @@
             color: #8b919d;
             user-select: none;
         }
+        pre code.hljs {
+            background: transparent !important;
+            padding: 0 !important;
+        }
     </style>
 </head>
 
@@ -275,7 +280,7 @@
         <!-- Two Column Layout -->
         <main class="flex-1 flex w-full h-full overflow-hidden">
             <!-- Left Column (Input) -->
-            <section class="flex-1 border-r border-outline-variant flex flex-col min-w-0 bg-background">
+            <section class="flex-[2] border-r border-outline-variant flex flex-col min-w-0 bg-background">
                 <!-- Panel Header -->
                 <header
                     class="bg-surface-container-low border-b border-outline-variant px-panel-padding py-2 flex justify-between items-center h-10 flex-shrink-0">
@@ -338,7 +343,7 @@ Requirements:
                 </div>
             </section>
             <!-- Right Column (Output) -->
-            <section class="flex-1 flex flex-col min-w-0 bg-background">
+            <section class="flex-[3] flex flex-col min-w-0 bg-background">
                 <!-- Panel Header -->
                 <header
                     class="bg-surface-container-low border-b border-outline-variant px-panel-padding py-2 flex justify-between items-center h-10 flex-shrink-0">
@@ -605,7 +610,13 @@ Requirements:
                 const code = data.code || '';
 
                 // Inject raw (escaped) code into the pre>code block
-                codeOutput.querySelector('code').textContent = code;
+                const codeEl = codeOutput.querySelector('code');
+                codeEl.textContent = code;
+                if (typeof hljs !== 'undefined') {
+                    codeEl.removeAttribute('data-highlighted');
+                    codeEl.className = 'language-python';
+                    hljs.highlightElement(codeEl);
+                }
 
                 // Update status bar
                 statusBar.querySelector('.material-symbols-outlined').textContent = 'check_circle';

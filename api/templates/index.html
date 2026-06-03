@@ -422,6 +422,10 @@
             from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        pre code.hljs {
+            background: transparent !important;
+            padding: 0 !important;
+        }
     </style>
 </head>
 
@@ -513,7 +517,7 @@
         <!-- Two Column Layout -->
         <main class="flex-1 flex w-full h-full overflow-hidden">
             <!-- Left Column (Multi-tab Panel Container) -->
-            <section class="flex-1 border-r border-outline-variant flex flex-col min-w-0 bg-background">
+            <section class="flex-[2] border-r border-outline-variant flex flex-col min-w-0 bg-background">
                 
                 <!-- Panel 1: Workspace -->
                 <div id="panel-workspace" class="flex flex-col h-full w-full">
@@ -671,7 +675,7 @@ OPENROUTER_API_KEY=sk-or-v1-...</pre>
                 </div>
             </section>
             <!-- Right Column (Output) -->
-            <section class="flex-1 flex flex-col min-w-0 bg-background">
+            <section class="flex-[3] flex flex-col min-w-0 bg-background">
                 <!-- Panel Header -->
                 <header
                     class="bg-surface-container-low border-b border-outline-variant px-panel-padding py-2 flex justify-between items-center h-10 flex-shrink-0">
@@ -984,7 +988,13 @@ OPENROUTER_API_KEY=sk-or-v1-...</pre>
                 lastRawCode = code;
 
                 // Inject raw (escaped) code into the pre>code block
-                codeOutput.querySelector('code').textContent = code;
+                const codeEl = codeOutput.querySelector('code');
+                codeEl.textContent = code;
+                if (typeof hljs !== 'undefined') {
+                    codeEl.removeAttribute('data-highlighted');
+                    codeEl.className = 'language-python';
+                    hljs.highlightElement(codeEl);
+                }
 
                 // Build & render markdown
                 const chosenModelName = activeModel === 'openrouter' ? modelSelect.value : 'gemini-2.5-flash';
@@ -1018,7 +1028,13 @@ OPENROUTER_API_KEY=sk-or-v1-...</pre>
                     `;
                     item.addEventListener('click', () => {
                         requirementsInput.value = context;
-                        codeOutput.querySelector('code').textContent = code;
+                        const codeEl = codeOutput.querySelector('code');
+                        codeEl.textContent = code;
+                        if (typeof hljs !== 'undefined') {
+                            codeEl.removeAttribute('data-highlighted');
+                            codeEl.className = 'language-python';
+                            hljs.highlightElement(codeEl);
+                        }
                         updateLineNumbers(code);
                         switchTab('workspace');
                     });
