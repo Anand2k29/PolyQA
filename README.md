@@ -165,10 +165,3 @@ Response body:
 }
 ```
 
-## Notes
-
-- `.env` files are ignored by Git.
-- `.env.example` is intentionally tracked as a template.
-- If OpenRouter removes a model ID, the backend falls back to `qwen/qwen3-coder:free`.
-- The markdown output uses the **Ayu Dark** color theme with distinct colors for headings (gold, orange, green, purple), code blocks, tables, and body text.
-
